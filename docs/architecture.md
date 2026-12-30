@@ -44,7 +44,7 @@ Record the commands you run and what each failure means.
 
 - Data-tier command: `npm run test:data --prefix octofit-tracker/backend` — failures indicate missing schema validation or unsafe/non-idempotent seeding. Latest run: 5 passed.
 - API command: `npm run test:api --prefix octofit-tracker/backend` — failures indicate request validation, persistence, leaderboard ranking, or workout recommendations do not meet the API contract. Latest run: 4 passed.
-- Activity API check: `npm run test:api --prefix octofit-tracker/backend -- -t "creates and lists valid activities"` — 1 passed. Live smoke checks returned `200` for `GET /api/activities` and `400` for `POST /api/activities` with an empty JSON body.
+- Activity API check: `npm run test:api --prefix octofit-tracker/backend -- -t "creates and lists valid activities"` — 1 passed. Live smoke checks returned `200` for `GET /api/activities` with two activity records (run: 40 minutes/40 points; cycle: 25 minutes/25 points), and `400` for `POST /api/activities` with `{}` and `{"error":"A valid userId, teamId, type, and positive integer minutes are required"}`.
 - Frontend command: `npm test --prefix octofit-tracker/frontend` — failures indicate API data or accessible loading, empty, and error states are not rendered as required. Latest run: 15 passed.
 - Backend build command: `npm run build --prefix octofit-tracker/backend` — failures indicate backend TypeScript/type-check errors. Latest run: passed.
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend` — failures indicate frontend TypeScript or production-bundling errors. Latest run: passed.
