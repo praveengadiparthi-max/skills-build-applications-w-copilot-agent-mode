@@ -48,4 +48,3 @@ Record the commands you run and what each failure means.
 - Frontend command: `npm test --prefix octofit-tracker/frontend` — failures indicate API data or accessible loading, empty, and error states are not rendered as required. Latest run: 15 passed.
 - Backend build command: `npm run build --prefix octofit-tracker/backend` — failures indicate backend TypeScript/type-check errors. Latest run: passed.
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend` — failures indicate frontend TypeScript or production-bundling errors. Latest run: passed.
-testr
