@@ -1,10 +1,11 @@
+import { getJson } from '../api/client.js';
 import { useApiResource } from '../hooks/useApiResource.js';
 
 type Team = { name: string; mascot?: string; members: unknown[] };
 type TeamsResponse = { teams: Team[] };
 
 export default function Teams() {
-  const resource = useApiResource<TeamsResponse>('/api/teams');
+  const resource = useApiResource<TeamsResponse>('/api/teams', getJson<TeamsResponse>);
 
   return (
     <section className="card">

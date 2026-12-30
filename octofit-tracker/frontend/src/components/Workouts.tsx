@@ -1,3 +1,4 @@
+import { getJson } from '../api/client.js';
 import { useApiResource } from '../hooks/useApiResource.js';
 
 type WorkoutSuggestion = {
@@ -14,6 +15,7 @@ const userEmail = 'mona@example.com';
 export default function Workouts() {
   const resource = useApiResource<WorkoutResponse>(
     `/api/workouts/suggestions/${encodeURIComponent(userEmail)}`,
+    getJson<WorkoutResponse>,
   );
 
   return (

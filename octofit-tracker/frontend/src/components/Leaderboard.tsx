@@ -1,10 +1,11 @@
+import { getJson } from '../api/client.js';
 import { useApiResource } from '../hooks/useApiResource.js';
 
 type LeaderboardEntry = { teamName: string; totalPoints: number; rank: number };
 type LeaderboardResponse = { leaderboard: LeaderboardEntry[] };
 
 export default function Leaderboard() {
-  const resource = useApiResource<LeaderboardResponse>('/api/leaderboard');
+  const resource = useApiResource<LeaderboardResponse>('/api/leaderboard', getJson<LeaderboardResponse>);
 
   return (
     <section className="card">
